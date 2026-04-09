@@ -3,46 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Password Genarator </title>
+    <title>Random Film Picker</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h2>Password Genarator</h2>
-        <form action="" id="frm">
-            
-            <div class="form-group">
-            <input type="text" name="" id="output">
-            <button id="btn-copy">Copy</button>
-        </div>
-    
-        <div class="form-group">
-            <label for="length">Password Length</label>
-            <input type="number" id="length"  value="8" min="6">
-        </div>
-    
-        <div class="form-group">
-            <input type="checkbox"  id="number" checked>
-            <label for="number">Number</label>
-        </div>
-        <div class="form-group">
-            <input type="checkbox"  id="capital">
-            <label for="capital">Capital Letters</label>
-        </div>
-        <div class="form-group">
-            <input type="checkbox"  id="small">
-            <label for="small">Small Letters</label>
-        </div>
-        <div class="form-group">
-            <input type="checkbox"  id="symbol">
-            <label for="symbol">Symbols</label>
-        </div>
-        <div class="form-group">
-            <button type="submit">Genarate Password</button>
-        </div>
-        </form>
-    </div>
-    
+    <main class="container">
+        <h1>🎬 Random Film Picker</h1>
+        <p class="subtitle">Pick movie files from your computer and let the app choose one for you.</p>
+
+        <section class="controls">
+            <label for="film-files" class="label">Choose film files</label>
+            <input id="film-files" type="file" accept="video/*" multiple>
+
+            <div class="button-row">
+                <button id="pick-btn" type="button">Pick Random Film</button>
+                <button id="clear-btn" type="button" class="secondary">Clear List</button>
+            </div>
+        </section>
+
+        <section class="result" aria-live="polite">
+            <h2>Selected Film</h2>
+            <p id="selected-film">No film selected yet.</p>
+            <p id="film-count" class="count">0 films loaded.</p>
+        </section>
+
+        <section class="preview">
+            <video id="film-preview" controls preload="metadata"></video>
+        </section>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>

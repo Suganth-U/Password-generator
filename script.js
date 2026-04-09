@@ -1,80 +1,61 @@
-const outputElement=document.querySelector('#output');
-const btncopy=document.querySelector('#btn-copy');
-const passwordLengthElement=document.querySelector('#length');
-const numberElement=document.querySelector('#number');
-const capitalElement=document.querySelector('#capital');
-const smallElement=document.querySelector('#small');
-const symbolElement=document.querySelector('#symbol');
-const form=document.querySelector('#frm');
+const filmInput = document.querySelector('#film-files');
+const pickButton = document.querySelector('#pick-btn');
+const clearButton = document.querySelector('#clear-btn');
+const selectedFilmElement = document.querySelector('#selected-film');
+const filmCountElement = document.querySelector('#film-count');
+const filmPreview = document.querySelector('#film-preview');
 
+let selectedFiles = [];
+let previewUrl = '';
 
-btncopy.addEventListener('click',async()=>{
-    const pass=outputElement.value;
-    if(pass){
-        await navigator.clipboard.writeText(pass);
-        alert("Copied to clipboard")
-    }else{
-        alert("There is no password to copy")
-    }
-})
-
-function genaraterandomchar(min,max){
-    const n=max-min+1;
-    return String.fromCharCode(Math.floor(Math.random()*n)+min)
+function updateFilmCount() {
+  const count = selectedFiles.length;
+  filmCountElement.textContent = `${count} film${count === 1 ? '' : 's'} loaded.`;
 }
 
-    function capitalvalue(){
-     return  genaraterandomchar(65,90);
-    }
-    function smallvalue(){
-    return  genaraterandomchar(97,122);
-    }
-    function numbervalue(){
-    return  genaraterandomchar(48,57);
-    }
-    function symbolvalue(){
-    const symbols="#~?/|\!:@%^&*(){}[]+-<>,."
-    return symbols[Math.floor(Math.random()*symbols.length)];
-    }
+function clearPreview() {
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+    previewUrl = '';
+  }
+  filmPreview.removeAttribute('src');
+  filmPreview.load();
+}
 
+function updateSelectedFilm(file) {
+  selectedFilmElement.textContent = file.name;
+  clearPreview();
+  previewUrl = URL.createObjectURL(file);
+  filmPreview.src = previewUrl;
+}
 
-const functionArray=[
-    {
-        Element:capitalElement,
-        function:capitalvalue
-    },
-    {
-        Element:smallElement,
-        function:smallvalue
-    },
-    {   Element:numberElement,
-        function:numbervalue
-    },
-    {
-        Element:symbolElement,
-        function:symbolvalue
-    }
-];
+filmInput.addEventListener('change', (event) => {
+  selectedFiles = Array.from(event.target.files || []);
+  updateFilmCount();
 
+  if (selectedFiles.length === 0) {
+    selectedFilmElement.textContent = 'No film selected yet.';
+    clearPreview();
+  }
+});
 
-form.addEventListener('submit',(e)=>{
-    e.preventDefault();
+pickButton.addEventListener('click', () => {
+  if (selectedFiles.length === 0) {
+    selectedFilmElement.textContent = 'Please choose one or more film files first.';
+    return;
+  }
 
-    const len=passwordLengthElement.value;
+  const randomIndex = Math.floor(Math.random() * selectedFiles.length);
+  const randomFilm = selectedFiles[randomIndex];
+  updateSelectedFilm(randomFilm);
+});
 
+clearButton.addEventListener('click', () => {
+  selectedFiles = [];
+  filmInput.value = '';
+  selectedFilmElement.textContent = 'No film selected yet.';
+  updateFilmCount();
+  clearPreview();
+});
 
-    let genaratedpassword="";
-
-    const funarray=functionArray.filter(({Element})=>Element.checked);
-
-
-    for(i=0;i<len;i++){
-        const index=Math.floor(Math.random()*funarray.length);
-        const letter=funarray[index].function();
-        genaratedpassword+=letter;
-    }
-    outputElement.value=genaratedpassword;
-})
-
-
-
+updateFilmCount();
